@@ -1,38 +1,44 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2026-11-20
+Last updated: 2026-12-11
 
 ## Currently open PR
 
-None.
+- PR #63: chore(deps): bump react-router from 7.18.2 to 7.18.7 in /ui (npm_and_yarn group) — waiting for merge
+  - Security-related: yes
+  - Dependabot alerts: #52, #53, #54, #55
+  - Branch: dependabot/npm_and_yarn/ui/npm_and_yarn-d453557882
+  - CI status: unknown (no CI configured)
+  - Notes: Dependabot PR. No reviews, no blocking feedback. Addresses all 4 open react-router CVEs. Waiting for merge by repository owner.
 
-## Dependabot status
+## Open Dependabot alerts
 
-- API: HTTP 403 — "Resource not accessible by integration" (permission `security_events` read not granted to this integration)
-- **This is a persistent issue across all runs; Dependabot API remains inaccessible**
-- Supplementary check — `uv audit` (2026-11-20): **0 known vulnerabilities in 65 packages**
-- Note: `uv audit` is used as a supplementary check only. The Dependabot API is the source of truth for open alerts. Feature work is blocked until API access is restored or alerts are verified through another authoritative channel.
-- Security prioritization could not be completed safely via the GitHub API
+- [HIGH] Alert #55 — react-router — CVE-2026-139998 (ReDoS in matchPath/matchRoutes) — patched in 7.18.3 — [IN PROGRESS] handled by PR #63
+- [MEDIUM] Alert #54 — react-router — CVE-2026-139997 (Open redirect via tab char) — patched in 7.18.3 — [IN PROGRESS] handled by PR #63
+- [MEDIUM] Alert #53 — react-router — CVE-2026-139999 (Cross-scheme CSRF bypass) — patched in 7.18.3 — [IN PROGRESS] handled by PR #63
+- [MEDIUM] Alert #52 — react-router — GHSA-mjj8-rxh9-q8f5 (XSS in meta refresh HTML attr) — patched in 7.18.4 — [IN PROGRESS] handled by PR #63
 
 ## Recently merged
 
-- PR #61: docs(roadmap): sync state 2026-11-06 — no open PRs, Dependabot 403 persists — merged 2026-11-06
+- PR #62: docs(roadmap): sync state 2026-11-20 — merged 2026-11-20
+- PR #61: docs(roadmap): sync state 2026-11-06 — merged 2026-11-06
 - PR #60: fix(deps): update certifi to address GHSA-6q48-6c7w-9gw2 — merged 2026-10-24
 - PR #59: chore(deps-dev): bump vite from 8.2.0 to 8.3.4 — merged 2026-10-23
 - PR #58: chore(deps): bump aiohttp from 3.14.3 to 3.14.4 — merged 2026-10-20
 - PR #57: feat(ui)+fix(deps): device detail panel + bump mako/multidict/urllib3 — merged 2026-10-15
 - PR #56: chore(deps): bump the uv group across 1 directory with 2 updates — merged 2026-10-15
 - PR #55: chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates — merged 2026-10-15
-- PR #52: chore(deps): bump pyjwt from 2.13.0 to 2.15.0 (security fix) — merged 2026-10-12
-- PR #51: feat(tls): track cert expires_at on agent registration and renewal — merged 2026-10-01
-- PR #50: feat: NVD monitor — server-side CVE poller with alert pipeline — merged 2026-09-30
+- PR #52: chore(deps): bump pyjwt from 2.13.0 to 2.15.0 — merged 2026-10-12
 
 ## Todo — prioritized
 
-1. [SECURITY] Dependabot API unavailable (403) — cannot verify open alerts; feature work blocked until resolved
-2. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
-3. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
-4. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
+1. [SECURITY][HIGH] Dependabot alert #55 — react-router — CVE-2026-139998 — IN PROGRESS (PR #63)
+2. [SECURITY][MEDIUM] Dependabot alert #54 — react-router — CVE-2026-139997 — IN PROGRESS (PR #63)
+3. [SECURITY][MEDIUM] Dependabot alert #53 — react-router — CVE-2026-139999 — IN PROGRESS (PR #63)
+4. [SECURITY][MEDIUM] Dependabot alert #52 — react-router — GHSA-mjj8-rxh9-q8f5 — IN PROGRESS (PR #63)
+5. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
+6. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
+7. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
 
 ## Done
 
