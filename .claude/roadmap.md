@@ -1,38 +1,50 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2026-11-20
+Last updated: 2026-12-14
 
 ## Currently open PR
 
-None.
+- PR #63: chore(deps): bump react-router from 7.18.2 to 7.18.7 in /ui — waiting for merge
+  - Security-related: yes
+  - Dependabot PR: addresses alerts #55, #54, #53, #52
+  - Branch: dependabot/npm_and_yarn/ui/npm_and_yarn-d453557882
+  - CI status: clean (no conflicts)
+  - Notes: Dependabot PR. Fixes HIGH CVE-2026-139998 (ReDoS) and 3 MEDIUM advisories.
+    No review comments. Waiting for merge.
 
-## Dependabot status
+## Open Dependabot alerts
 
-- API: HTTP 403 — "Resource not accessible by integration" (permission `security_events` read not granted to this integration)
-- **This is a persistent issue across all runs; Dependabot API remains inaccessible**
-- Supplementary check — `uv audit` (2026-11-20): **0 known vulnerabilities in 65 packages**
-- Note: `uv audit` is used as a supplementary check only. The Dependabot API is the source of truth for open alerts. Feature work is blocked until API access is restored or alerts are verified through another authoritative channel.
-- Security prioritization could not be completed safely via the GitHub API
+- [HIGH] Alert #55 — react-router — CVE-2026-139998 / GHSA-x8j4-g9rr-8j87 — ReDoS in matchPath/matchRoutes — patched: 7.18.3 — [IN PROGRESS via PR #63]
+- [MEDIUM] Alert #54 — react-router — CVE-2026-139997 / GHSA-7m2v-44vx-v55w — Open redirect via tab character — patched: 7.18.3 — [IN PROGRESS via PR #63]
+- [MEDIUM] Alert #53 — react-router — CVE-2026-139999 / GHSA-8wpx-2pj4-ggvx — Cross-scheme CSRF bypass — patched: 7.18.3 — [IN PROGRESS via PR #63]
+- [MEDIUM] Alert #52 — react-router — CVE-2026-139994 / GHSA-mjj8-rxh9-q8f5 — XSS via meta refresh attributes — patched: 7.18.4 — [IN PROGRESS via PR #63]
+
+Note: Dependabot API access restored as of 2026-12-14 (previous 403 errors resolved).
+All 4 open alerts are for the same package (react-router) and are resolved by upgrading to 7.18.7.
+PR #63 from Dependabot handles all of them.
 
 ## Recently merged
 
+- PR #62: docs(roadmap): sync state 2026-11-20 — merged (roadmap-only commit)
 - PR #61: docs(roadmap): sync state 2026-11-06 — no open PRs, Dependabot 403 persists — merged 2026-11-06
 - PR #60: fix(deps): update certifi to address GHSA-6q48-6c7w-9gw2 — merged 2026-10-24
 - PR #59: chore(deps-dev): bump vite from 8.2.0 to 8.3.4 — merged 2026-10-23
 - PR #58: chore(deps): bump aiohttp from 3.14.3 to 3.14.4 — merged 2026-10-20
 - PR #57: feat(ui)+fix(deps): device detail panel + bump mako/multidict/urllib3 — merged 2026-10-15
 - PR #56: chore(deps): bump the uv group across 1 directory with 2 updates — merged 2026-10-15
-- PR #55: chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates — merged 2026-10-15
 - PR #52: chore(deps): bump pyjwt from 2.13.0 to 2.15.0 (security fix) — merged 2026-10-12
 - PR #51: feat(tls): track cert expires_at on agent registration and renewal — merged 2026-10-01
 - PR #50: feat: NVD monitor — server-side CVE poller with alert pipeline — merged 2026-09-30
 
 ## Todo — prioritized
 
-1. [SECURITY] Dependabot API unavailable (403) — cannot verify open alerts; feature work blocked until resolved
-2. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
-3. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
-4. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
+1. [SECURITY][HIGH] Alert #55 — react-router CVE-2026-139998 (ReDoS) — IN PROGRESS via PR #63
+2. [SECURITY][MEDIUM] Alert #54 — react-router CVE-2026-139997 (open redirect) — IN PROGRESS via PR #63
+3. [SECURITY][MEDIUM] Alert #53 — react-router CVE-2026-139999 (CSRF) — IN PROGRESS via PR #63
+4. [SECURITY][MEDIUM] Alert #52 — react-router CVE-2026-139994 (XSS) — IN PROGRESS via PR #63
+5. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
+6. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
+7. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
 
 ## Done
 
