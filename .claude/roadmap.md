@@ -1,21 +1,25 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2026-11-20
+Last updated: 2026-12-18
 
 ## Currently open PR
 
-None.
+- PR #64: chore(deps-dev): bump vite from 8.3.4 to 8.4.4 in /ui — open (Dependabot)
+  - Security-related: yes
+  - Dependabot alert: #56 (CRITICAL, GHSA-p4f5-76q4-ffq7 / CVE-2026-140097)
+  - Branch: dependabot/npm_and_yarn/ui/npm_and_yarn-ab4088e3aa
+  - CI status: Test Suite passed; Integration Tests failed on infra (Docker Hub 429 rate limit pulling postgres:15, not a code failure). Failed jobs re-run 2026-12-18.
+  - Notes: no reviews/comments. Waiting for CI re-run and merge. No other PR to be opened until merged/closed.
 
-## Dependabot status
+## Open Dependabot alerts
 
-- API: HTTP 403 — "Resource not accessible by integration" (permission `security_events` read not granted to this integration)
-- **This is a persistent issue across all runs; Dependabot API remains inaccessible**
-- Supplementary check — `uv audit` (2026-11-20): **0 known vulnerabilities in 65 packages**
-- Note: `uv audit` is used as a supplementary check only. The Dependabot API is the source of truth for open alerts. Feature work is blocked until API access is restored or alerts are verified through another authoritative channel.
-- Security prioritization could not be completed safely via the GitHub API
+- [IN PROGRESS][CRITICAL] Alert #56 — vite (npm, ui/package-lock.json, direct, dev) — GHSA-p4f5-76q4-ffq7 — handled by PR #64
+- Dependabot API now accessible (REST) as of 2026-12-18; `gh pr list` (GraphQL) is blocked, use `gh api repos/.../pulls`.
 
 ## Recently merged
 
+- PR #63: chore(deps): bump react-router 7.18.2 to 7.18.7 — merged 2026-12-14
+- PR #62: docs(roadmap): sync state 2026-11-20 — merged 2026-11-20
 - PR #61: docs(roadmap): sync state 2026-11-06 — no open PRs, Dependabot 403 persists — merged 2026-11-06
 - PR #60: fix(deps): update certifi to address GHSA-6q48-6c7w-9gw2 — merged 2026-10-24
 - PR #59: chore(deps-dev): bump vite from 8.2.0 to 8.3.4 — merged 2026-10-23
@@ -29,7 +33,7 @@ None.
 
 ## Todo — prioritized
 
-1. [SECURITY] Dependabot API unavailable (403) — cannot verify open alerts; feature work blocked until resolved
+1. [SECURITY][CRITICAL] Dependabot alert #56 — vite — GHSA-p4f5-76q4-ffq7 — in progress via PR #64
 2. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
 3. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
 4. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
