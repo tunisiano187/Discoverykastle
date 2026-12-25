@@ -1,6 +1,6 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2026-12-18
+Last updated: 2026-12-25
 
 ## Currently open PR
 
@@ -8,8 +8,8 @@ Last updated: 2026-12-18
   - Security-related: yes
   - Dependabot alert: #56 (CRITICAL, GHSA-p4f5-76q4-ffq7 / CVE-2026-140097)
   - Branch: dependabot/npm_and_yarn/ui/npm_and_yarn-ab4088e3aa
-  - CI status: Test Suite passed; Integration Tests failed on infra (Docker Hub 429 rate limit pulling postgres:15, not a code failure). Failed jobs re-run 2026-12-18.
-  - Notes: no reviews/comments. Waiting for CI re-run and merge. No other PR to be opened until merged/closed.
+  - CI status: all checks green as of 2026-12-25 (Test Suite, Integration Tests, GitGuardian); mergeable_state clean.
+  - Notes: no reviews/comments. Ready to merge — awaiting maintainer merge. No other PR to be opened until merged/closed.
 
 ## Open Dependabot alerts
 
