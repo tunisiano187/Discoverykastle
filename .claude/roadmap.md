@@ -1,6 +1,6 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2027-01-01
+Last updated: 2027-01-01 (fix/ui-tailwind-v4 PR open)
 
 ## Currently open PR
 
@@ -33,12 +33,12 @@ Last updated: 2027-01-01
 ## Todo — prioritized
 
 1. [MEDIUM] Topology: port/service on edges (needs model + migration), drag-and-drop layout persistence
-2. [MEDIUM] Fix UI build: Tailwind PostCSS plugin (`@tailwindcss/postcss`)
 3. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
 4. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
 
 ## Done
 
+- fix(ui): Tailwind v4 migration (@tailwindcss/postcss, @import) + UI build job in CI — PR pending
 - Dependabot alert #56 (vite, critical) — fixed in PR #64
 - feat(ui): edge-type labels and colours on topology graph
 - fix(deps): certifi 2026.6.17→2026.10.23 (GHSA-6q48-6c7w-9gw2) — PR #60
