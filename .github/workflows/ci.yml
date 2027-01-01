@@ -7,6 +7,25 @@ on:
     branches: ["**"]
 
 jobs:
+  ui-build:
+    name: UI Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: Install and build UI
+        working-directory: ui
+        run: |
+          npm ci --include=dev
+          npm run build
+
   test:
     name: Test Suite
     runs-on: ubuntu-latest
