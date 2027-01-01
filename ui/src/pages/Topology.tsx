@@ -12,6 +12,14 @@ const W = 900;
 const H = 560;
 const R = 22;
 
+const EDGE_COLORS: Record<string, string> = {
+  arp: "#3f3f46",
+  lldp: "#0ea5e9",
+  cdp: "#8b5cf6",
+  routing: "#f59e0b",
+};
+const edgeColor = (t: string) => EDGE_COLORS[t] ?? "#52525b";
+
 function positionNodes(hosts: Host[]): NodePos[] {
   if (hosts.length === 0) return [];
   const cx = W / 2;
@@ -74,13 +82,24 @@ export default function Topology() {
               const tgt = nodeById.get(e.target_host_id);
               if (!src || !tgt) return null;
               return (
-                <line
-                  key={e.id}
-                  x1={src.x} y1={src.y}
-                  x2={tgt.x} y2={tgt.y}
-                  stroke="#3f3f46"
-                  strokeWidth={1.5}
-                />
+                <g key={e.id}>
+                  <line
+                    x1={src.x} y1={src.y}
+                    x2={tgt.x} y2={tgt.y}
+                    stroke={edgeColor(e.edge_type)}
+                    strokeWidth={1.5}
+                  />
+                  <text
+                    x={(src.x + tgt.x) / 2}
+                    y={(src.y + tgt.y) / 2}
+                    textAnchor="middle"
+                    fontSize={8}
+                    fill="#71717a"
+                    className="select-none pointer-events-none"
+                  >
+                    {e.edge_type.toUpperCase()}
+                  </text>
+                </g>
               );
             })}
 

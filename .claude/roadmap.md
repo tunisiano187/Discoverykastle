@@ -1,23 +1,22 @@
 # Discoverykastle — Roadmap
 
-Last updated: 2026-12-25
+Last updated: 2027-01-01
 
 ## Currently open PR
 
-- PR #64: chore(deps-dev): bump vite from 8.3.4 to 8.4.4 in /ui — open (Dependabot)
-  - Security-related: yes
-  - Dependabot alert: #56 (CRITICAL, GHSA-p4f5-76q4-ffq7 / CVE-2026-140097)
-  - Branch: dependabot/npm_and_yarn/ui/npm_and_yarn-ab4088e3aa
-  - CI status: all checks green as of 2026-12-25 (Test Suite, Integration Tests, GitGuardian); mergeable_state clean.
-  - Notes: no reviews/comments. Ready to merge — awaiting maintainer merge. No other PR to be opened until merged/closed.
+- PR (pending number): feat(ui): colour-coded + labelled topology edges
+  - Security-related: no
+  - Branch: feat/topology-edge-labels
+  - Notes: typecheck (tsc -b) passes; `vite build` fails on pre-existing Tailwind/PostCSS config (`@tailwindcss/postcss` missing), unrelated.
 
 ## Open Dependabot alerts
 
-- [IN PROGRESS][CRITICAL] Alert #56 — vite (npm, ui/package-lock.json, direct, dev) — GHSA-p4f5-76q4-ffq7 — handled by PR #64
-- Dependabot API now accessible (REST) as of 2026-12-18; `gh pr list` (GraphQL) is blocked, use `gh api repos/.../pulls`.
+- None (verified via REST API 2027-01-01). Note: `gh pr list` (GraphQL) is blocked; use `gh api repos/.../pulls`.
 
 ## Recently merged
 
+- PR #64: chore(deps-dev): bump vite 8.3.4 to 8.4.4 (fixes critical alert #56) — merged 2027-01-01
+- PR #66: docs(roadmap) sync — merged 2026-12-25
 - PR #63: chore(deps): bump react-router 7.18.2 to 7.18.7 — merged 2026-12-14
 - PR #62: docs(roadmap): sync state 2026-11-20 — merged 2026-11-20
 - PR #61: docs(roadmap): sync state 2026-11-06 — no open PRs, Dependabot 403 persists — merged 2026-11-06
@@ -33,13 +32,15 @@ Last updated: 2026-12-25
 
 ## Todo — prioritized
 
-1. [SECURITY][CRITICAL] Dependabot alert #56 — vite — GHSA-p4f5-76q4-ffq7 — in progress via PR #64
-2. [MEDIUM] Topology improvements — edge labels (port/service), drag-and-drop layout persistence
+1. [MEDIUM] Topology: port/service on edges (needs model + migration), drag-and-drop layout persistence
+2. [MEDIUM] Fix UI build: Tailwind PostCSS plugin (`@tailwindcss/postcss`)
 3. [LOW] Alembic auto-generation — `alembic revision --autogenerate` guidance in CONTRIBUTING.md
 4. [LOW] Enroll in Anthropic OSS Scanner — add `projects/discoverykastle/` once project reaches beta
 
 ## Done
 
+- Dependabot alert #56 (vite, critical) — fixed in PR #64
+- feat(ui): edge-type labels and colours on topology graph
 - fix(deps): certifi 2026.6.17→2026.10.23 (GHSA-6q48-6c7w-9gw2) — PR #60
 - feat(ui): device detail panel (interfaces/routes/VLANs/SNMP/config tabs) — PR #57
 - fix(deps): mako 1.3.12→1.4.3, multidict 6.7.1→6.9.1, urllib3 2.7.0→2.8.0 (8 advisories) — PR #57
